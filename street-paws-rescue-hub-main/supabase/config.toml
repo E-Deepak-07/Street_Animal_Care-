@@ -1,0 +1,5 @@
+
+project_id = "gscnwsutkghzargxaqhd"
+
+[functions.send-nearby-notifications]
+verify_jwt = true

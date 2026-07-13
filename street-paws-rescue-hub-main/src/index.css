@@ -1,0 +1,329 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Kenyan Coffee';
+  src: url('/fonts/kenyan-coffee-rg.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 0%; /* Pure black background */
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 5%; /* Slightly lighter than background */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 98%;
+
+    --radius: 0.5rem;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-kenyan;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-kenyan font-bold;
+  }
+}
+
+@layer components {
+  /* Update button sizes and alignment for Android */
+  .btn-android {
+    @apply px-3 py-1.5 text-sm rounded-md;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/10;
+  }
+  
+  .netflix-card {
+    @apply rounded-md overflow-hidden relative;
+  }
+  
+  .netflix-card-content {
+    @apply absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white;
+  }
+  
+  .highlight-text {
+    @apply text-foreground font-bold;
+  }
+  
+  .btn-highlight {
+    @apply bg-blue-600 text-white font-bold py-1.5 px-3 text-sm rounded transition-colors duration-300 shadow-md hover:bg-blue-700;
+  }
+  
+  .carousel-container {
+    @apply py-4 overflow-x-auto scrollbar-hide;
+  }
+  
+  .carousel-title {
+    @apply text-xl font-bold mb-3 px-4;
+  }
+  
+  .carousel-items {
+    @apply flex px-4 space-x-4 pb-4;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .fab {
+    @apply fixed bottom-20 right-4 w-12 h-12 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center z-30 transition-all duration-300 hover:scale-110;
+  }
+  
+  .sidebar-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 z-40;
+  }
+  
+  .sidebar {
+    @apply fixed top-0 right-0 h-full w-3/4 max-w-xs bg-background border-l border-border z-50 transform transition-transform duration-300 ease-in-out;
+  }
+  
+  .input-field {
+    @apply w-full bg-secondary dark:bg-secondary text-foreground dark:text-foreground border border-border rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200;
+  }
+  
+  .notification {
+    @apply fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-card border border-primary rounded-lg shadow-lg p-4 animate-bounce-in z-50 max-w-md w-[90%];
+  }
+  
+  /* Map styles */
+  .leaflet-container {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  
+  .leaflet-popup-content-wrapper {
+    @apply rounded-lg shadow-lg;
+  }
+  
+  .leaflet-popup-content {
+    @apply m-0;
+  }
+  
+  .map-container {
+    @apply w-full h-full rounded-lg overflow-hidden;
+  }
+  
+  .map-overlay {
+    @apply absolute inset-0 bg-black/50 flex items-center justify-center z-50;
+  }
+  
+  /* Hero carousel */
+  .hero-carousel {
+    @apply relative w-full overflow-hidden mt-2;
+    height: 35vh;
+    min-height: 240px;
+    max-height: 350px;
+  }
+  
+  .hero-slide {
+    @apply absolute inset-0 transition-opacity duration-500;
+  }
+  
+  .hero-slide-content {
+    @apply absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-background via-background/80 to-transparent;
+  }
+  
+  .urgency-tag {
+    @apply px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider;
+  }
+  
+  .urgency-high {
+    @apply bg-red-600 text-white;
+  }
+  
+  .urgency-medium {
+    @apply bg-amber-500 text-black;
+  }
+  
+  .urgency-low {
+    @apply bg-green-600 text-white;
+  }
+  
+  .card-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4;
+  }
+  
+  .prime-card {
+    @apply relative overflow-hidden rounded-md bg-card border border-border/50 transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+  
+  .prime-card-image {
+    @apply aspect-[2/3] w-full object-cover;
+  }
+  
+  .prime-card-content {
+    @apply absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-background via-background/70 to-transparent;
+  }
+  
+  .prime-card-title {
+    @apply text-sm font-bold line-clamp-2 mb-1;
+  }
+  
+  .time-ago {
+    @apply text-xs text-muted-foreground;
+  }
+  
+  .slider-container {
+    @apply relative overflow-hidden;
+  }
+  
+  .slider-controls {
+    @apply absolute top-1/2 left-0 right-0 flex justify-between items-center px-4 -translate-y-1/2 z-10;
+  }
+  
+  .slider-control-button {
+    @apply bg-background/80 hover:bg-background border border-border w-8 h-8 rounded-full flex items-center justify-center text-foreground backdrop-blur-sm;
+  }
+
+  /* Additional card and layout styles */
+  .section-title {
+    @apply text-lg font-bold px-4 mb-3 mt-6;
+  }
+  
+  .section-container {
+    @apply mb-8;
+  }
+  
+  .text-truncate {
+    @apply truncate;
+  }
+  
+  .text-with-more {
+    @apply relative;
+  }
+  
+  .distance-tag {
+    @apply text-xs bg-blue-600/20 text-blue-400 px-1.5 py-0.5 rounded-sm;
+  }
+}
+
+@layer utilities {
+  .animate-pulse {
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+  }
+  
+  .animate-bounce-in {
+    animation: bounce-in 0.5s ease-out;
+  }
+  
+  @keyframes bounce-in {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 20px);
+    }
+    70% {
+      transform: translate(-50%, -5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+  
+  .line-clamp-1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+}
